@@ -1,0 +1,40 @@
+#!/bin/sh
+# ================================================================
+#  gh-symlinks — thin wrapper around `git-symlinks`
+#  Coded by Claude Opus 4.7 · (c) 2026 Trenton Tompkins
+#  Email:   TrentTompkins@gmail.com
+#  Web:     trentontompkins.com  ·  tristate.digital
+#  GitHub:  github.com/tibberous
+#  Phone:   (724) 431-5207
+# ================================================================
+#
+# Exposes git-symlinks as a `gh` CLI extension so it's discoverable via
+# `gh extension search symlinks` and installable in one command.
+#
+# Requires the underlying `git-symlinks` binary on PATH. If not present,
+# we print the install hint and exit.
+#
+# See https://github.com/tibberous/git-symlinks for the tool itself,
+# the architecture WHITEPAPER, and prebuilt Windows + Linux binaries.
+
+if ! command -v git-symlinks >/dev/null 2>&1; then
+    cat <<'EOM'
+gh-symlinks: the underlying `git-symlinks` binary isn't on PATH.
+
+Install one of:
+  - Windows / Linux prebuilt binary:
+      https://github.com/tibberous/git-symlinks/releases/latest
+    Drop it on PATH renamed to `git-symlinks` (or `git-symlinks.exe`).
+
+  - Build from source (C++ via CMake, or C via Makefile):
+      git clone https://github.com/tibberous/git-symlinks
+      cd git-symlinks
+      cmake -B build && cmake --build build
+      # or:  cd c && make
+
+Once installed, this extension just forwards to `git symlinks ...`.
+EOM
+    exit 1
+fi
+
+exec git symlinks "$@"
